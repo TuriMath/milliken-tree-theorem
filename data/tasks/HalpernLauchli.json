@@ -1,0 +1,14 @@
+{
+  "slug": "HalpernLauchli",
+  "issue": "TuriMath/halpern-lauchli-theorem#1",
+  "tier": 3,
+  "source": "Wikipedia, 'Halpern–Läuchli theorem' (HLLP form, after Milliken 1979); strong embedding from Wikipedia, 'Milliken's tree theorem'. Proof follows S. Unger, 'A short proof of the Halpern–Läuchli theorem'.",
+  "statement_provenance": "blind-double",
+  "verdict": "proved",
+  "attempts": {"formalize_rounds": 1, "equiv": 1, "prove": 9},
+  "mathlib_lemmas": ["Nat.nth", "Nat.nth_strictMono", "Nat.nth_mem_of_infinite", "Finite.exists_infinite_fiber", "IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed", "Set.countable_iff_exists_injOn"],
+  "calibration": false,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "notes": "First Lean proof of Halpern–Läuchli as far as Hilbert's prior-work search found (Mathlib, Freek's lists, GitHub). About 3.8k lines. The proof lives in B's List ℕ model: Unger's SD → DS → SS induction (Lemmas 1–5d, PRs #8–#11 and #15–#18), the bridge from Unger strong subtrees to B's StronglyEmbedded, then transport to A by the locked A↔B equivalence (exists_code encodes any rooted finitely splitting ω-tree as a set of lists). Surprises: Lemma 1's SD was degenerate (k = 0 at the root made it trivial) and was amended in Lemma 2 to require k > heights; Unger's strong subtrees needed an explicit tree-closure condition for the bridge; Unger's Claim 5 needed repair (Lemma 5c). Prove count is 8 lemma PRs plus this assembly PR."
+}
