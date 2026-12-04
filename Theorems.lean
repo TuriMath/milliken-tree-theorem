@@ -19,3 +19,4 @@ import Theorems.HalpernLauchli.Lemmas.Assembly
 import Theorems.HalpernLauchli.Proof
 import Theorems.MillikenTree.Lemmas.Finite
 import Theorems.MillikenTree.Lemmas.Bridge
+import Theorems.MillikenTree.Lemmas.Transfer
