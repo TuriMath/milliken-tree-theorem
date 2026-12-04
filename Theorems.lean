@@ -17,3 +17,5 @@ import Theorems.HalpernLauchli.Lemmas.Fusion
 import Theorems.HalpernLauchli.Lemmas.SDSucc
 import Theorems.HalpernLauchli.Lemmas.Assembly
 import Theorems.HalpernLauchli.Proof
+import Theorems.MillikenTree.Lemmas.Finite
+import Theorems.MillikenTree.Lemmas.Bridge
