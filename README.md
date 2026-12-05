@@ -1,27 +1,30 @@
-# <Theorem name>
+# Milliken's tree theorem
 
-**Statement.** <One sentence: what the theorem says, in plain words.>
+For a finitely splitting rooted tree T of height ω and a positive integer n, if the collection of all strongly embedded subtrees of T of height n is split into finitely many colour classes, then some strongly embedded infinite subtree R of T has all its own height-n strongly embedded subtrees inside a single colour class.
 
-**Source.** <Where it comes from, e.g. Wiedijk, *Formalizing 100 Theorems*, item N.>
+**Source:** Wikipedia, "Milliken's tree theorem"; K. R. Milliken, *A Ramsey theorem for trees*, J. Combin. Theory Ser. A 26 (1979).
+**Status:** verified, Tier 3. First Lean proof as far as the lab's prior-work search found (Mathlib, Freek's lists, GitHub).
 
-This is a machine-checked proof in Lean 4 and Mathlib, from [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
+## What is checked
 
-## What is here
+`Theorems/MillikenTree/Proof.lean` proves `main : A.Statement`, with the gate green and no `sorry` or extra axioms.
+`A.lean` and `B.lean` are two independent Lean statements of the theorem, written without seeing each other. `Equiv.lean` proves they are equivalent. To judge whether the theorem is the right one, read `A.lean`.
 
 | File | What it is |
 |---|---|
-| [`Theorems/<Slug>/A.lean`](Theorems/<Slug>/A.lean) | The statement, formalized independently by one agent |
-| [`Theorems/<Slug>/B.lean`](Theorems/<Slug>/B.lean) | The statement, formalized independently by a second agent, blind to the first |
-| [`Theorems/<Slug>/Equiv.lean`](Theorems/<Slug>/Equiv.lean) | Proof that A and B say the same thing |
-| [`Theorems/<Slug>/Proof.lean`](Theorems/<Slug>/Proof.lean) | The proof of the theorem |
-| [`data/tasks/<Slug>.json`](data/tasks/<Slug>.json) | Metadata: attempts, Mathlib lemmas used, notes |
+| [`Theorems/MillikenTree/A.lean`](Theorems/MillikenTree/A.lean) | The statement, formalized independently by one agent |
+| [`Theorems/MillikenTree/B.lean`](Theorems/MillikenTree/B.lean) | The statement, formalized independently by a second agent, blind to the first |
+| [`Theorems/MillikenTree/Equiv.lean`](Theorems/MillikenTree/Equiv.lean) | Proof that A and B say the same thing |
+| [`Theorems/MillikenTree/Proof.lean`](Theorems/MillikenTree/Proof.lean) | The proof of the theorem, assembled from `Lemmas/` |
+| [`Theorems/HalpernLauchli/`](Theorems/HalpernLauchli) | The verified Halpern–Läuchli development, copied in verbatim (see its `PROVENANCE.md`) |
+| [`data/tasks/MillikenTree.json`](data/tasks/MillikenTree.json) | Metadata: attempts, Mathlib lemmas used, notes |
 | [`locked.txt`](locked.txt) | Hashes of A, B and Equiv. They may never change once locked |
 
-## How it was proved
+## Proof
 
-<Two or three sentences on the proof strategy, and which Mathlib lemmas it uses. If parked instead: say why, here.>
+Induction on n (Todorcevic, *Introduction to Ramsey Spaces*, §6.1), built on the Halpern–Läuchli theorem. The statement is first transferred to a model where the tree is a set of lists of naturals, using the locked A↔B equivalence. Then n = 1 follows from finite strong subtrees. For the step n → n+1, one end-homogeneity step is obtained from Halpern–Läuchli and a gluing lemma, and these steps are fused along a sequence of finite approximations. The induction is stated relative to a strong subtree of T, so the hypothesis for n applies directly inside the fused tree.
 
-## Checking it yourself
+## Check it yourself
 
 ```
 lake exe cache get
@@ -29,4 +32,4 @@ lake build
 python3 scripts/gate.py
 ```
 
-The gate rejects any `sorry`, any axiom beyond Lean's three standard ones, any proof that does not prove exactly statement A, and any change to a locked file. CI runs it on every push. Toolchain and Mathlib are pinned in `lean-toolchain` and `lake-manifest.json`.
+Part of [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
