@@ -21,3 +21,5 @@ import Theorems.MillikenTree.Lemmas.Finite
 import Theorems.MillikenTree.Lemmas.Bridge
 import Theorems.MillikenTree.Lemmas.Transfer
 import Theorems.MillikenTree.Lemmas.Homog
+import Theorems.MillikenTree.Lemmas.Induction
+import Theorems.MillikenTree.Proof
