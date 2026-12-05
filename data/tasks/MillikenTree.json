@@ -1,0 +1,14 @@
+{
+  "slug": "MillikenTree",
+  "issue": "TuriMath/milliken-tree-theorem#1",
+  "tier": 3,
+  "source": "Wikipedia, 'Milliken's tree theorem' (statement and strong embedding); K. R. Milliken, 'A Ramsey theorem for trees', J. Combin. Theory Ser. A 26 (1979). Proof by induction on n from Halpern–Läuchli (Todorcevic, Introduction to Ramsey Spaces, §6.1).",
+  "statement_provenance": "blind-double",
+  "verdict": "proved",
+  "attempts": {"formalize_rounds": 1, "equiv": 1, "prove": 4},
+  "mathlib_lemmas": ["Set.encard_eq_one", "Set.Finite.cast_ncard_eq", "zorn_subset_nonempty", "Set.Finite.exists_maximal", "Set.Finite.finite_subsets", "Finset.induction_on", "Set.Finite.equivFin", "strictMono_nat_of_lt_succ", "Nat.le_induction"],
+  "calibration": false,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "notes": "First Lean proof of Milliken's tree theorem as far as Hilbert's prior-work search found (Mathlib, Freek's lists, GitHub). Builds on the verified Halpern–Läuchli development, copied in verbatim (PR #3). Four lemma PRs: transfer to the List ℕ model (#9), finite strong subtrees and MT 1 (#8), the end-homogeneity step (#10: HL's singleStep with SS d, all d coordinates the same tree, then a gluing lemma to merge the d trees back into one), and this PR (fusion, induction, main). The key design choice: the induction is on a statement relative to a strong subtree R0 of T (MTrel), so the induction hypothesis applies directly inside the fused tree, with no re-coding of the fused tree as an FS tree. Homogeneity is stated pairwise (c V = c V'), which avoids needing a colour when r = 0."
+}
