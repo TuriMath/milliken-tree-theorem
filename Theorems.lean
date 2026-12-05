@@ -20,3 +20,4 @@ import Theorems.HalpernLauchli.Proof
 import Theorems.MillikenTree.Lemmas.Finite
 import Theorems.MillikenTree.Lemmas.Bridge
 import Theorems.MillikenTree.Lemmas.Transfer
+import Theorems.MillikenTree.Lemmas.Homog
